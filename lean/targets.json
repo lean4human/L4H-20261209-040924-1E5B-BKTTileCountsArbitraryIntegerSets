@@ -24,6 +24,30 @@
           "value": "肯定答案将确定含 n 个元素的整数集合所能容纳的瓦片数的最佳指数增长率。由定理 1，连续整数区间已经达到这一增长率。"
         }
       },
+      "review": {
+        "boundary_cases": "Existence at z = 0 rules out the empty tile. An empty ambient set contributes zero, and the asymptotic threshold can be increased to at least one.",
+        "correspondence": {
+          "conclusion": "The real coercion of the number of tile subsets is at most (3^(1/3) + ε)^n. The cube root uses real exponentiation and the outer power has natural exponent n.",
+          "correspondence": "The cube root, exponent, inequality direction, and ambient cardinality agree with the fixed Question 8. The uniform ε formulation expresses the little-o term, since for fixed n ≥ 1 all possible counts are integers between 0 and 2^n and the maximum is attained.",
+          "definitions": "For each integer z, membership of s in S and of z − s in T identifies the unique translate that covers z. The filtered powerset counts qualifying finite subsets of M once.",
+          "hypotheses": "M is any finite set of integers of cardinality n. For each positive real ε the natural threshold N is chosen before n and M and applies to all n ≥ N.",
+          "reviewer": "site-review-QoREB3E4d-nMpS4slXOIepuJ4Yc_HyZV0F5VdLKQHJk",
+          "scope": "Question 8 first subquestion. The adjacent statement about exact maximization by consecutive integers at each n is a separate subquestion.",
+          "source_statement": "Itai Benjamini, Gady Kozma and Elad Tzalik, The Number of Tiles of ℤᵈ, arXiv:2303.07956v2, Section 3, Question 8, first sentence and its bound on p. 6. Section 1, p. 1 gives the definition of a tile. The same question appears in their 14 March 2023 v1, Question 12, p. 4."
+        },
+        "dependencies": "The frozen imports provide real powers, the finite powerset, and finite integer-set operations. The target is a proposition with no assumed inequalities or tiling classification. Theorem 1 of Benjamini, Kozma and Tzalik supplies the interval benchmark.",
+        "domains": "Ambient and tile sets use Finset ℤ. The translations use Set ℤ and may be infinite. The count and its outer exponent use ℕ. The inequality is in ℝ.",
+        "evidence": {
+          "audit_sha256": "a10406e48e13e4e180872decedbb61647e40197c490f587496c2cff31703374c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "43f24c73cddd67f655b99541fa0753a89b556b4cb54e028fc7acd7e91d3d2896"
+        },
+        "nonvacuity": "Every n occurs as the cardinality of a finite set of integers. Every singleton tiles ℤ by all integer translations. Along lengths n = 3t the original authors construct at least 3^t distinct interval tiles by choosing a representative of each residue modulo t.",
+        "preparer": "site-publication-eafc9432d225734506507d9161f618169bc78624",
+        "reviewer": "site-review-QoREB3E4d-nMpS4slXOIepuJ4Yc_HyZV0F5VdLKQHJk",
+        "source_sha256": "63114adcdde3be8ad84058f96f96439d562abde8a01c3fb4c2c17eb91661cf35",
+        "target_digest": "f69c191f5ed3d1acf118d05064ad636151291a73212820394717ea129f2d3531"
+      },
       "source": {
         "authors": [
           "Itai Benjamini",
@@ -36,7 +60,7 @@
         "revision": "eafc9432d225734506507d9161f618169bc78624",
         "sha256": "63114adcdde3be8ad84058f96f96439d562abde8a01c3fb4c2c17eb91661cf35"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f69c191f5ed3d1acf118d05064ad636151291a73212820394717ea129f2d3531"
     }
   }
