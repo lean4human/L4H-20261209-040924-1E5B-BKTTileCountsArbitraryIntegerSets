@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty S fails existence at z = 0. Infinite translation sets are permitted.",
+      "clause": "translational-partition",
+      "conclusion": "Existence covers ℤ and uniqueness makes the indexed translates pairwise disjoint.",
+      "definitions": "For any representation z = s + t, the tile point s determines t = z − s.",
+      "dependencies": "The equivalence is integer subtraction and uniqueness of a representing pair.",
+      "hypotheses": "S is a finite set of integers. T is a set of integer shifts.",
+      "nonvacuity": "Every singleton {s} has witness T = ℤ.",
+      "quantifiers": "For each tile S there is one set T such that the unique-existence property holds for every integer z.",
+      "scope_and_credit": "Dimension-one instance of the original definition in Section 1, p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset is filtered out, and the count for empty M is zero.",
+      "clause": "count-tile-subsets",
+      "conclusion": "The result is t(M), independently of how many translation witnesses a tile has.",
+      "definitions": "Finset.powerset enumerates S ⊆ M and filter retains exactly those with the tiling property.",
+      "dependencies": "Uses finite powerset, classical decidability of the predicate, and finite cardinality.",
+      "hypotheses": "M is finite and may contain any integers.",
+      "nonvacuity": "A nonempty M gives at least one eligible singleton and t(M) ≤ 2^n.",
+      "quantifiers": "All subsets of each M are enumerated and each qualifying subset is counted once.",
+      "scope_and_credit": "The objects counted are the tiles inside M from Question 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The asymptotic threshold can be raised to 1. All finite n below the chosen threshold impose no constraint.",
+      "clause": "uniform-exponential-bound",
+      "conclusion": "The real coercion of BKTTileCount.count M is at most the displayed exponential.",
+      "definitions": "Real.rpow 3 (1 / 3) is the real cube root and the sum is raised to the natural power n.",
+      "dependencies": "Uses real power and the count definition. The interval theorem supplies context without being assumed by the target.",
+      "hypotheses": "The only ambient-set hypothesis is M.card = n.",
+      "nonvacuity": "Intervals attain the exponential rate in the source, and every large cardinality is realized.",
+      "quantifiers": "For every real ε > 0 choose one natural N. For every natural n ≥ N and every M of size n apply the bound.",
+      "scope_and_credit": "First subquestion of v2 Question 8, corresponding to v1 Question 12, with the same three authors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "43f24c73cddd67f655b99541fa0753a89b556b4cb54e028fc7acd7e91d3d2896",
+  "repository": "lean4human/L4H-20261209-040924-1E5B-BKTTileCountsArbitraryIntegerSets",
+  "reviewer_operation": "site-review-QoREB3E4d-nMpS4slXOIepuJ4Yc_HyZV0F5VdLKQHJk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 defines a tiling as a disjoint union of translates of one set over all lattice points. The three clauses recover that definition in dimension one, count every eligible subset of the arbitrary n-point set M, and preserve the precise asymptotic upper bound in the first subquestion of Question 8. For a fixed n ≥ 1, the largest count among n-point sets exists because its range is a nonempty subset of the integers from 0 to 2^n. Its nth root has excess above 3^(1/3) tending to zero in the ε formulation. Question 8 then separately asks for exact interval maximization. The attribution agrees with both versions, including 2023 Question 12 as the earliest checked occurrence.",
+  "source_digest": "63114adcdde3be8ad84058f96f96439d562abde8a01c3fb4c2c17eb91661cf35",
+  "target_id": "proposition"
+}

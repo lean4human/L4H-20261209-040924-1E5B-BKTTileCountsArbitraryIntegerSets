@@ -1,0 +1,89 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The translation set $T$ is an arbitrary subset of $\\mathbb Z$. For each $z\\in\\mathbb Z$ there must be exactly one $s\\in S$ such that $z-s\\in T$.",
+      "id": "translational-partition",
+      "lean_fragment": "∃ T : Set ℤ, ∀ z : ℤ, ∃! s : ℤ, s ∈ S ∧ z - s ∈ T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite set $M\\subseteq\\mathbb Z$, let $t(M)$ count the subsets $S\\subseteq M$ whose translates by some set $T\\subseteq\\mathbb Z$ partition $\\mathbb Z$.",
+      "id": "count-tile-subsets",
+      "lean_fragment": "(M.powerset.filter BKTTileCount.Tiles).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a uniform upper bound $t(M)\\le (3^{1/3}+o(1))^n$ for all $n$-element sets $M\\subseteq\\mathbb Z$? Precisely, for every $\\varepsilon>0$, does there exist $N\\in\\mathbb N$ such that for every $n\\ge N$ and every $M\\subseteq\\mathbb Z$ with $|M|=n$,\n$$t(M)\\le (3^{1/3}+\\varepsilon)^n?$$",
+      "id": "uniform-exponential-bound",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ M : Finset ℤ, M.card = n →\n      (BKTTileCount.count M : ℝ) ≤ (Real.rpow 3 (1 / 3) + ε) ^ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eafc9432d225734506507d9161f618169bc78624",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes the affirmative assertion and sets the order of the quantifiers so the threshold applies across all ambient sets.",
+      "credit": "Itai Benjamini, Gady Kozma and Elad Tzalik posed this in arXiv:2303.07956v1, Question 12, p. 4 (14 March 2023), and restated it in v2, Question 8, p. 6 (2026). Their Theorem 1 proves the sharp exponential rate for intervals. Ghosal, Lim and Tzalik refine the box counts in arXiv:2611.05321v1 and leave other domains open in Section 6. The pinned TrureTuring results BKT.exact_cutoff_count and PowerOfTwoTile.result address the two powers-of-two subquestions in Question 9.",
+      "motivation": "Theorem 1 determines the exponential growth rate for integer intervals. The first subquestion of Question 8 asks whether the interval rate bounds counts uniformly among all integer sets of the same cardinality.",
+      "statement": "For a finite set $M\\subseteq\\mathbb Z$, let $t(M)$ count the subsets $S\\subseteq M$ whose translates by some set $T\\subseteq\\mathbb Z$ partition $\\mathbb Z$.\n\nIs there a uniform upper bound $t(M)\\le (3^{1/3}+o(1))^n$ for all $n$-element sets $M\\subseteq\\mathbb Z$? Precisely, for every $\\varepsilon>0$, does there exist $N\\in\\mathbb N$ such that for every $n\\ge N$ and every $M\\subseteq\\mathbb Z$ with $|M|=n$,\n$$t(M)\\le (3^{1/3}+\\varepsilon)^n?$$",
+      "title": "Benjamini–Kozma–Tzalik Question 8 on bounding tile counts in arbitrary integer sets"
+    },
+    "zh": {
+      "contribution": "Lean 目标形式化肯定命题，其中每个正误差对应一个对全部环境集合都适用的阈值。",
+      "credit": "Itai Benjamini、Gady Kozma 和 Elad Tzalik 于 2023 年 3 月 14 日在 arXiv:2303.07956v1 第 4 页问题 12 提出本问，2026 年 v2 将它列为第 6 页问题 8 的第一问。三位作者的定理 1 给出连续整数区间的最优指数增长率。Ghosal、Lim 和 Tzalik 在 arXiv:2611.05321v1 改进了整数盒子的计数，并在第 6 节保留了其他区域的开放问题。固定 TrureTuring 声明 BKT.exact_cutoff_count 与 PowerOfTwoTile.result 分别处理问题 9 的两个幂二集合子问。",
+      "motivation": "定理 1 确定了连续整数区间内瓦片数的指数增长率。问题 8 的第一问询问这一增长率能否统一约束同样大小的任意整数集合内的瓦片数。",
+      "statement": "对有限集合 $M\\subseteq\\mathbb Z$，记 $t(M)$ 为满足如下条件的子集 $S\\subseteq M$ 的个数：存在 $T\\subseteq\\mathbb Z$，使得由 $T$ 中的整数平移 $S$ 得到的各集合构成 $\\mathbb Z$ 的一个分割。\n\n对所有含 $n$ 个元素的整数集合 $M$，是否一致有上界 $t(M)\\le (3^{1/3}+o(1))^n$？具体而言，对每个 $\\varepsilon>0$，是否存在 $N\\in\\mathbb N$，使得对每个 $n\\ge N$ 和每个满足 $|M|=n$ 的 $M\\subseteq\\mathbb Z$，都有\n$$t(M)\\le (3^{1/3}+\\varepsilon)^n?$$",
+      "title": "Benjamini–Kozma–Tzalik 问题 8：任意整数集合内的瓦片数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-040924-1E5B-BKTTileCountsArbitraryIntegerSets",
+  "review_scope": {
+    "boundary_cases": "Existence at z = 0 rules out the empty tile. An empty ambient set contributes zero, and the asymptotic threshold can be increased to at least one.",
+    "correspondence": {
+      "conclusion": "The real coercion of the number of tile subsets is at most (3^(1/3) + ε)^n. The cube root uses real exponentiation and the outer power has natural exponent n.",
+      "correspondence": "The cube root, exponent, inequality direction, and ambient cardinality agree with the fixed Question 8. The uniform ε formulation expresses the little-o term, since for fixed n ≥ 1 all possible counts are integers between 0 and 2^n and the maximum is attained.",
+      "definitions": "For each integer z, membership of s in S and of z − s in T identifies the unique translate that covers z. The filtered powerset counts qualifying finite subsets of M once.",
+      "hypotheses": "M is any finite set of integers of cardinality n. For each positive real ε the natural threshold N is chosen before n and M and applies to all n ≥ N.",
+      "reviewer": "site-review-QoREB3E4d-nMpS4slXOIepuJ4Yc_HyZV0F5VdLKQHJk",
+      "scope": "Question 8 first subquestion. The adjacent statement about exact maximization by consecutive integers at each n is a separate subquestion.",
+      "source_statement": "Itai Benjamini, Gady Kozma and Elad Tzalik, The Number of Tiles of ℤᵈ, arXiv:2303.07956v2, Section 3, Question 8, first sentence and its bound on p. 6. Section 1, p. 1 gives the definition of a tile. The same question appears in their 14 March 2023 v1, Question 12, p. 4."
+    },
+    "dependencies": "The frozen imports provide real powers, the finite powerset, and finite integer-set operations. The target is a proposition with no assumed inequalities or tiling classification. Theorem 1 of Benjamini, Kozma and Tzalik supplies the interval benchmark.",
+    "domains": "Ambient and tile sets use Finset ℤ. The translations use Set ℤ and may be infinite. The count and its outer exponent use ℕ. The inequality is in ℝ.",
+    "nonvacuity": "Every n occurs as the cardinality of a finite set of integers. Every singleton tiles ℤ by all integer translations. Along lengths n = 3t the original authors construct at least 3^t distinct interval tiles by choosing a representative of each residue modulo t.",
+    "preparer": "site-publication-eafc9432d225734506507d9161f618169bc78624",
+    "reviewer": "site-review-QoREB3E4d-nMpS4slXOIepuJ4Yc_HyZV0F5VdLKQHJk",
+    "source_sha256": "63114adcdde3be8ad84058f96f96439d562abde8a01c3fb4c2c17eb91661cf35",
+    "target_digest": "f69c191f5ed3d1acf118d05064ad636151291a73212820394717ea129f2d3531"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Itai Benjamini",
+      "Gady Kozma",
+      "Elad Tzalik"
+    ],
+    "locator": "arXiv:2303.07956v2, Section 3, Question 8 on p. 6, the first subquestion on the bound for an arbitrary n-element set M. Definition in Section 1, p. 1.",
+    "path": "README.md",
+    "prior_credit": "Benjamini, Kozma and Tzalik prove the matching exponential rate for intervals in Theorem 1 with d = 1. An affirmative answer to their second subquestion, that n consecutive integers maximize the count at each n, would extend the interval upper bound to all n-element sets. The pinned TrureTuring declarations ExactCutoffCount.exact_cutoff_count and PowerOfTwoTile.result address the count and the size restriction for the powers-of-two sets of Question 9, respectively.",
+    "revision": "eafc9432d225734506507d9161f618169bc78624",
+    "sha256": "63114adcdde3be8ad84058f96f96439d562abde8a01c3fb4c2c17eb91661cf35"
+  },
+  "source_digest": "63114adcdde3be8ad84058f96f96439d562abde8a01c3fb4c2c17eb91661cf35",
+  "sources": {
+    "README.md": {
+      "sha256": "63114adcdde3be8ad84058f96f96439d562abde8a01c3fb4c2c17eb91661cf35"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Data.Finset.Powerset\n\n/-- The translates of `S` by `T` partition the integers. For a given `z`,\n    the translation associated with a tile point `s` is `z - s`. -/\ndef BKTTileCount.Tiles (S : Finset ℤ) : Prop :=\n  ∃ T : Set ℤ, ∀ z : ℤ, ∃! s : ℤ, s ∈ S ∧ z - s ∈ T\n\n/-- Each subset of `M` that tiles the integers contributes once. -/\nnoncomputable def BKTTileCount.count (M : Finset ℤ) : ℕ := by\n  classical\n  exact (M.powerset.filter BKTTileCount.Tiles).card\n\n/-- Benjamini–Kozma–Tzalik, arXiv:2303.07956v2, Question 8, first subquestion.\n    The threshold for the bound is uniform over all ambient sets of size `n`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε →\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ M : Finset ℤ, M.card = n →\n      (BKTTileCount.count M : ℝ) ≤ (Real.rpow 3 (1 / 3) + ε) ^ n\n",
+    "state": "preparing",
+    "target_digest": "f69c191f5ed3d1acf118d05064ad636151291a73212820394717ea129f2d3531"
+  },
+  "target_id": "proposition"
+}
